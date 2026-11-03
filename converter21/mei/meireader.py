@@ -427,6 +427,8 @@ class MeiReader:
         for readerScore in self.readerScores:
             readerScore['numScoresInFile'] = self.numScoresInFile
 
+        self._stripParentInfo(self.documentRoot)
+
         # the rest of these class variables must be cleared between <score>s,
         # so we put their initialization in a clear() API that can be called
         # multiple times as necessary.
@@ -557,10 +559,10 @@ class MeiReader:
             childEl.attrib['__mei_parent__'] = parentEl  # type: ignore
             self._addParentInfo(childEl)
 
-    # def _stripParentInfo(self, parentEl: Element):
-    #     for childEl in parentEl:
-    #         childEl.attrib.pop('__mei_parent__', None)
-    #         self.stripParentInfo(childEl)
+    def _stripParentInfo(self, parentEl: Element):
+        for childEl in parentEl:
+            childEl.attrib.pop('__mei_parent__', None)
+            self._stripParentInfo(childEl)
 
     @staticmethod
     def _getParent(childEl: Element | None) -> Element | None:
