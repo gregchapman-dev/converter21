@@ -25,6 +25,7 @@ class HumdrumConverter(SubConverter):
     registerFormats = ('humdrum',)
     registerInputExtensions = ('krn', 'kern')
     registerOutputExtensions = ('krn', 'kern')
+    writesUnifiedOpusFiles = True
 
     def __init__(self, **keywords) -> None:
         super().__init__(**keywords)

@@ -124,20 +124,15 @@ class DiffUtilities:
             writePath = writePath.with_suffix(f'.{outExt}')
             print(f'Writing {outFmt} file: {writePath}')
 
-            # Use Stream.write instead of Opus.write (which will incorrectly
-            # split into multiple files, one per score)
-            # success = scoreOrOpus1.write(fp=writePath, fmt=outFmt, makeNotation=False)
             if outFmt == 'mei':
-                success = m21.stream.Stream.write(
-                    scoreOrOpus1,
+                success = scoreOrOpus1.write(
                     fp=writePath,
                     fmt=outFmt,
                     makeNotation=False,
                     multipleScoresHostTag=exportMeiMultiScoreHostTag
                 )
             else:
-                success = m21.stream.Stream.write(
-                    scoreOrOpus1,
+                success = scoreOrOpus1.write(
                     fp=writePath,
                     fmt=outFmt,
                     makeNotation=False
@@ -443,20 +438,15 @@ class DiffUtilities:
                 writePath = Path(tempfile.gettempdir())
                 writePath /= (inputPath.stem + '_Written')
                 writePath = writePath.with_suffix(f'.{uniqueInt}.' + outExt)
-                # Use Stream.write instead of Opus.write (which will incorrectly
-                # split into multiple files, one per score)
-                # success = scoreOrOpus1.write(fp=writePath, fmt=outFmt, makeNotation=False)
                 if outFmt == 'mei':
-                    success = m21.stream.Stream.write(
-                        scoreOrOpus1,
+                    success = scoreOrOpus1.write(
                         fp=writePath,
                         fmt=outFmt,
                         makeNotation=False,
                         multipleScoresHostTag=exportMeiMultiScoreHostTag
                     )
                 else:
-                    success = m21.stream.Stream.write(
-                        scoreOrOpus1,
+                    success = scoreOrOpus1.write(
                         fp=writePath,
                         fmt=outFmt,
                         makeNotation=False

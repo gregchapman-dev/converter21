@@ -33,6 +33,7 @@ class MEIConverter(SubConverter):
     registerInputExtensions = ('mei',)
     # registerShowFormats = ('mei',)
     registerOutputExtensions = ('mei',)
+    writesUnifiedOpusFiles = True
 
     def parseData(
         self,

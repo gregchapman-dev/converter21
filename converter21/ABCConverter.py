@@ -29,6 +29,7 @@ class ABCConverter(SubConverter):
     registerInputExtensions = ('abc',)
     # registerShowFormats = ('abc',)
     registerOutputExtensions = ('abc',)
+    writesUnifiedOpusFiles = True
 
     def parseData(
         self,
