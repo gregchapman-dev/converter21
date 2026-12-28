@@ -1,3 +1,11 @@
+gregc/writerOpusSupport - depends on music21 PR #2219 (now merged to music21 master)
+    Add new SubConverter class member that declares support for Opus -> single file.
+    All three of converter21's writers (MEI, krn, ABC) support this.
+    Update the tests to depend on this music21 support, calling scoreOrOpus.write()
+    which now does the right thing, instead of calling stream.write(scoreOrOpus) to
+    force the right thing.
+    Also, don't call music21 with timesig(0,0) since in music21 master (v11b..) that causes an infinite loop.
+
 gregc/moreMusicSiteFixes:
     Initial tie work is here.  The rest of this has been merged into main v4.0.0.
 

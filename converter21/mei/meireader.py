@@ -2290,6 +2290,12 @@ class MeiReader:
         unit: str | None = elem.get(prefix + 'unit')
         sym: str | None = elem.get(prefix + 'sym')
 
+        # Handle count='0' and unit='0' (these will send music21 into an infinite loop)
+        if count == '0':
+            count = None
+        if unit == '0':
+            unit = None
+
         # We ignore @visible="false" (v5+) and @form="invis" (v4) because this usually
         # happens in the presence of <mensur>, which we (and music21) do not support,
         # so we really need this guy.
