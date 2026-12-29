@@ -61,7 +61,7 @@ if __name__ == '__main__':
         python_requires='>=3.12',
 
         install_requires=[
-            'music21>=10.5.0',
+            'music21>=11.0.0',  # tested against 11.0.0b30 (v11 hasn't shipped)
         ],
 
         project_urls={
